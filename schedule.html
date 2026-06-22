@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CORE YOGA 本週課表</title>
+<title>CORE YOGA 課表</title>
 <style>
   :root{
     --bg:#faf7f2;
@@ -152,7 +152,7 @@
 
 <div class="header">
   <h1>CORE YOGA</h1>
-  <p>2026年06月22日 ~ 2026年06月28日 本週課表</p>
+  <p>常態課表(週一 ~ 週六)</p>
 </div>
 
 <div class="container">
@@ -257,7 +257,7 @@ const daysEl = document.getElementById('days');
 data.forEach((d, i) => {
   const tab = document.createElement('div');
   tab.className = 'tab' + (i===0 ? ' active' : '');
-  tab.textContent = d.date + ' ' + d.weekday.replace('星期','');
+  tab.textContent = d.weekday;
   tab.onclick = () => selectDay(i);
   tabsEl.appendChild(tab);
 
@@ -267,7 +267,7 @@ data.forEach((d, i) => {
 
   const title = document.createElement('div');
   title.className = 'day-title';
-  title.textContent = d.date + '(' + d.weekday + ')';
+  title.textContent = d.weekday;
   section.appendChild(title);
 
   if (d.classes.length === 0) {
