@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE YOGA 本週課表</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --card:#ffffff;
+    --accent:#8a6f4e;
+    --accent-dark:#5e4a30;
+    --text:#2c2521;
+    --muted:#8a8178;
+    --line:#ece6dc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  .header{
+    background:linear-gradient(135deg,#5e4a30,#8a6f4e);
+    color:#fff;
+    padding:32px 20px 24px;
+    text-align:center;
+  }
+  .header h1{
+    margin:0 0 6px;
+    font-size:24px;
+    letter-spacing:2px;
+  }
+  .header p{
+    margin:0;
+    font-size:13px;
+    opacity:.9;
+  }
+  .container{
+    max-width:640px;
+    margin:0 auto;
+    padding:16px;
+  }
+  .tabs{
+    display:flex;
+    overflow-x:auto;
+    gap:8px;
+    padding:14px 4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:8px 14px;
+    font-size:13px;
+    color:var(--accent-dark);
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .tab.active{
+    background:var(--accent-dark);
+    color:#fff;
+    border-color:var(--accent-dark);
+  }
+  .day-section{
+    display:none;
+    animation:fade .2s ease;
+  }
+  .day-section.active{display:block;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .day-title{
+    font-size:16px;
+    font-weight:700;
+    color:var(--accent-dark);
+    margin:4px 0 12px;
+  }
+  .class-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .class-time{
+    min-width:84px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.3;
+  }
+  .class-info{flex:1;}
+  .class-name{
+    font-size:15px;
+    font-weight:700;
+    margin:0 0 2px;
+  }
+  .class-meta{
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .room-tag{
+    display:inline-block;
+    background:var(--line);
+    color:var(--accent-dark);
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-left:6px;
+  }
+  .empty{
+    text-align:center;
+    color:var(--muted);
+    padding:30px 0;
+    font-size:14px;
+  }
+  .cta{
+    margin:28px 0 8px;
+    text-align:center;
+  }
+  .cta a{
+    display:inline-block;
+    background:var(--accent-dark);
+    color:#fff;
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:24px;
+    font-size:15px;
+    font-weight:700;
+  }
+  .cta p{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:10px 0 0;
+  }
+  .note{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--muted);
+    margin:24px 0 0;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CORE YOGA</h1>
+  <p>2026年06月22日 ~ 2026年06月28日 本週課表</p>
+</div>
+
+<div class="container">
+  <div class="tabs" id="tabs"></div>
+  <div id="days"></div>
+
+  <div class="cta">
+    <a href="private.html">想預約私人教練課 →</a>
+    <p>一對一指導,時段彈性,點擊填寫需求</p>
+  </div>
+
+  <p class="note">現有預約服務 APP 上線囉,請至 App Store 或 Google Play 搜尋 CORE YOGA 下載,或使用 QRcode 掃描。<br>課程時間如有調整,請依現場公告為準。</p>
+</div>
+
+<script>
+const data = [
+  { date:"06/22", weekday:"星期一", classes:[
+    ["10:45–12:00","哈達瑜伽 (75分)","Frank","2F"],
+    ["11:00–12:00","空中流動瑜伽_和緩 (60分)","Ariel","5A"],
+    ["11:30–12:45","寰宇瑜伽 (75分)","Mallika","5B"],
+    ["12:00–13:00","皮拉核心球 (60分)","May","2F"],
+    ["13:00–14:00","熱瑜伽 (60分)","May","2F"],
+    ["14:00–15:15","哈達瑜伽 (75分)","Renee","5A"],
+    ["19:00–20:00","核心輪瑜伽 (60分)","Dola","2F"],
+    ["19:00–20:00","核心槓鈴 (60分) ※備鞋","Stan","4F"],
+    ["19:00–20:00","空中流動瑜伽_窈窕 (60分)","Ariel","5A"],
+    ["19:15–20:30","哈達瑜伽 (75分)","Frank","5B"],
+    ["20:00–21:15","椅子伸展 (75分)","Renee","2F"],
+    ["20:15–21:30","空中流動瑜伽_基礎 (75分)","Dola","5A"],
+    ["20:15–21:15","CrossCore (CCore) 滑輪","Stan","4F"]
+  ]},
+  { date:"06/23", weekday:"星期二", classes:[
+    ["11:00–12:00","核心輪瑜伽 (60分)","Dola","2F"],
+    ["11:00–12:15","流暢Flow1 (75分)","May","5A"],
+    ["12:30–13:30","瑜伽基礎 (60分)","May","2F"],
+    ["13:30–14:45","陰陽瑜伽 (75分)","Renee","3F"],
+    ["13:30–14:30","全方位瘦身專班 (60分*8)","Stan","4F"],
+    ["13:45–14:45","皮拉提斯 (60分)","May","2F"],
+    ["14:00–15:00","空中流動瑜伽_寶寶 (60分)","Ariel","5A"],
+    ["18:45–20:00","火箭瑜伽 (75分)","Dola","2F"],
+    ["19:00–20:00","全方位瘦身專班 (60分*8)","Stan","4F"],
+    ["19:00–20:15","哈達瑜伽 (75分)","Renee","5A"],
+    ["19:00–20:00","皮拉核心球 (60分)","Fish","5B"],
+    ["20:00–21:00","皮拉滾筒 (60分)","Fish","5B"],
+    ["20:15–21:30","椅子伸展 (75分)","Dola","2F"]
+  ]},
+  { date:"06/24", weekday:"星期三", classes:[
+    ["11:00–12:15","流暢Flow1 (75分)","Dola","2F"],
+    ["11:00–12:00","皮拉提斯 (60分)","Frank","5A"],
+    ["12:00–12:30","租借教室","—","5A"],
+    ["12:30–13:45","空中流動瑜伽_基礎 (75分)","Dola","5A"],
+    ["14:00–15:15","陰陽瑜伽 (75分)","Renee","2F"],
+    ["14:00–15:00","核心抗力球 (60分)","Frank","5A"],
+    ["19:00–20:00","瑜伽基礎 (60分)","Renee","5A"],
+    ["19:00–20:00","空中瑜伽肌力 (60分)","Stan","5B"],
+    ["19:00–20:00","核心抗力球 (60分)","Fish","4F"],
+    ["19:15–20:15","熱瑜伽 (60分)","May","2F"],
+    ["20:00–21:15","火箭瑜伽 (75分)","Fish","5B"],
+    ["20:00–21:15","深層伸展 (75分)","Renee","5A"]
+  ]},
+  { date:"06/25", weekday:"星期四", classes:[
+    ["10:30–11:30","核心輪瑜伽 (60分)","Maggie","2F"],
+    ["11:00–12:00","熱瑜伽 (60分)","May","5A"],
+    ["12:15–13:30","輔具瑜珈","Renee","2F"],
+    ["12:30–13:30","皮拉核心球 (60分)","May","5A"],
+    ["13:45–15:00","陰陽瑜伽 (75分)","May","5A"],
+    ["14:00–15:15","椅子伸展 (75分)","Renee","2F"],
+    ["18:30–19:30","皮拉核心球 (60分)","May","5B"],
+    ["18:45–20:00","陰陽瑜伽 (75分)","Renee","5A"],
+    ["19:30–20:30","全方位瘦身專班 (60分*8)","Stan","4F"],
+    ["20:15–21:30","寰宇瑜伽 (75分)","Mallika","5B"],
+    ["20:15–21:30","牆瑜伽","Dola","2F"]
+  ]},
+  { date:"06/26", weekday:"星期五", classes:[
+    ["10:30–12:00","脈輪瑜伽 (90分)","Maggie","2F"],
+    ["10:30–11:30","空中流動瑜伽_窈窕 (60分)","Ariel","5A"],
+    ["12:30–13:45","陰瑜伽 (75分)","Dola","5A"],
+    ["14:00–15:00","瑜伽基礎","Frank","2F"],
+    ["14:00–15:15","深層伸展 (75分)","Renee","5A"],
+    ["14:00–15:15","寰宇瑜伽 (75分)","Mallika","5B"],
+    ["19:00–20:15","流暢Flow2 (75分)","Renee","5A"],
+    ["19:00–20:15","瑜伽基礎 (60分)","Frank","2F"],
+    ["19:30–20:30","空中流動瑜伽_寶寶 (60分)","Ariel","5B"],
+    ["20:15–21:30","陰瑜伽 (75分)","Dola","5A"],
+    ["20:30–21:30","長軸滾筒 (60分)","Frank","2F"]
+  ]},
+  { date:"06/27", weekday:"星期六", classes:[
+    ["10:30–11:45","哈達瑜伽 (75分)","Frank","2F"],
+    ["11:30–12:45","深層伸展 (75分)","Renee","3F"],
+    ["12:00–13:00","空中流動瑜伽_窈窕 (60分)","Ariel","5A"],
+    ["12:00–13:00","長軸滾筒 (60分)","Frank","2F"],
+    ["13:00–14:00","空中瑜伽肌力 (60分)","Stan","5A"],
+    ["13:15–14:30","哈達瑜伽 (75分)","Renee","3F"],
+    ["13:45–15:00","動感爵士舞 (75分)","Yuni","2F"]
+  ]},
+  { date:"06/28", weekday:"星期日", classes:[] }
+];
+
+const tabsEl = document.getElementById('tabs');
+const daysEl = document.getElementById('days');
+
+data.forEach((d, i) => {
+  const tab = document.createElement('div');
+  tab.className = 'tab' + (i===0 ? ' active' : '');
+  tab.textContent = d.date + ' ' + d.weekday.replace('星期','');
+  tab.onclick = () => selectDay(i);
+  tabsEl.appendChild(tab);
+
+  const section = document.createElement('div');
+  section.className = 'day-section' + (i===0 ? ' active' : '');
+  section.id = 'day-' + i;
+
+  const title = document.createElement('div');
+  title.className = 'day-title';
+  title.textContent = d.date + '(' + d.weekday + ')';
+  section.appendChild(title);
+
+  if (d.classes.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = '本日無常態課程,如需租借教室請私訊洽詢';
+    section.appendChild(empty);
+  } else {
+    d.classes.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'class-card';
+      card.innerHTML = `
+        <div class="class-time">${c[0]}</div>
+        <div class="class-info">
+          <div class="class-name">${c[1]}</div>
+          <div class="class-meta">${c[2]}<span class="room-tag">${c[3]}</span></div>
+        </div>`;
+      section.appendChild(card);
+    });
+  }
+  daysEl.appendChild(section);
+});
+
+function selectDay(i){
+  document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('active', idx===i));
+  document.querySelectorAll('.day-section').forEach((s,idx)=>s.classList.toggle('active', idx===i));
+}
+</script>
+
+</body>
+</html>
